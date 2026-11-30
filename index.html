@@ -2,6 +2,9 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<!-- 보안 헤더(2026-11-30 S-02): GitHub Pages는 응답 헤더를 못 붙여 meta로 넣음. 외부 출처를 추가하면 여기 목록과 tests/csp.test.js도 함께 고칠 것 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://jhc-one.web.app https://apis.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.googleusercontent.com; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://asia-northeast3-jhc-fleet.cloudfunctions.net https://jhc-one.web.app https://www.gstatic.com https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; frame-src https://jhc-fleet.firebaseapp.com https://apis.google.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#414b5a">
 <title>재현하늘창 법인차량</title>
@@ -96,7 +99,7 @@ nav button{position:relative;display:flex;align-items:center;gap:12px;width:100%
 .notice-body{white-space:pre-wrap;font-size:14px;line-height:1.7;margin:10px 0;max-height:45vh;overflow-y:auto}
 .audit-detail{margin-top:12px;padding:12px;border:1px solid var(--bd);border-radius:10px;background:#f7f9fa;color:#314457;font:11px/1.55 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto}
 .audit-change{display:block;max-width:360px;white-space:normal;line-height:1.45;color:#40566a}
-#login{min-height:100vh;display:flex;align-items:center;justify-content:flex-end;padding:32px clamp(44px,8vw,150px) 32px 24px;position:relative;isolation:isolate;background:#f7fbfd url("fleet-login-bg.png") center center/cover no-repeat}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:flex-end;padding:32px clamp(44px,8vw,150px) 32px 24px;position:relative;isolation:isolate;background:#f7fbfd url("fleet-login-bg.webp") center center/cover no-repeat}
 #login::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.12) 58%,rgba(255,255,255,.55) 100%)}
 .login-card{position:relative;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.98);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:20px;padding:34px 30px 28px;width:100%;max-width:390px;box-shadow:0 22px 60px rgba(36,70,94,.2)}
 .login-card::before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--teal),var(--lime))}.login-card img{display:block;margin:0 auto 12px;max-width:220px;height:auto}.login-kicker{text-align:center;margin:0 0 21px;color:#607588;font-size:10px;font-weight:800;letter-spacing:2.1px}.login-card label{color:#40566a}.login-card .btn{background:linear-gradient(135deg,var(--navy),#1b5962)!important}.login-card .btn.admin-login{background:#fff!important;color:var(--navy);border-color:#b8c7d1;box-shadow:0 3px 10px rgba(13,35,51,.08)}.login-card .btn.admin-login:hover{background:#f7fafb!important;border-color:var(--teal);color:#087b73}.login-card .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:10px}.login-card .chk input{width:auto}.login-card .note{margin-top:18px;background:linear-gradient(135deg,var(--navy),#173b56);color:#edf5f7;border-left:4px solid var(--teal);border-radius:11px;padding:13px 14px;font-size:12px;line-height:1.6}
