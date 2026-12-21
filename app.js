@@ -1770,9 +1770,14 @@ async function delVeh(id){
   await auditedMutation({operation:"update",collection:"vehicles",id,before,after:{active:false},reason,label:before.plate});
   closeModal(); toast("차량 삭제(비활성) 처리됨"); nav("admin");
 }
+/* 2026-12-17 보안 PW-05(승인): 옛 평문 비밀번호 칸이 남은 계정 수(개수만) */
+async function countLegacyPw(){
+  try{ const r=await callFn("adminLegacyPwCount",{},{auth:true}); toast(`옛 평문 비밀번호 칸이 남은 계정: ${r.count}명 / 전체 ${r.total}명${r.count?" — 그 직원이 한 번 로그인하면 자동으로 암호화됩니다":" — 평문 처리 경로를 지워도 됩니다"}`); }
+  catch(e){ toast(e.message||"개수를 세지 못했습니다"); }
+}
 async function aAcc(){
   const changedCount=ACCOUNTS.filter(a=>accountPasswordState(a)==="changed").length;
-  $("#aBody").innerHTML=`<div class="card"><div class="btn-row"><button class="btn sm grn" onclick="accForm()">＋ 계정 추가</button></div>
+  $("#aBody").innerHTML=`<div class="card"><div class="btn-row"><button class="btn sm grn" onclick="accForm()">＋ 계정 추가</button>${useFB?`<button class="btn sm sec" onclick="countLegacyPw()">옛 평문 비밀번호 남은 계정 수</button>`:""}</div>
   <p class="sub" style="margin-top:6px">초기 계정: ID=이름 · 비밀번호는 서버에 암호화 저장되며 관리자도 볼 수 없습니다 · 비밀번호 변경 완료 ${changedCount}명 · 지정 차량은 계정별 최대 ${MAX_ASSIGNED_VEHICLES}대 · 공용차량은 계정별 이용 권한을 별도로 설정</p></div>
   <div class="card"><div class="tbl-wrap"><table><thead><tr><th>이름</th><th>ID</th><th>부서</th><th>PW 상태</th><th>지정차량</th><th>공용차량</th><th></th><th></th><th></th></tr></thead><tbody>
   ${ACCOUNTS.map(a=>`<tr><td><b>${esc(a.name)}</b></td><td>${esc(a.userId)}</td><td>${esc(a.dept)}</td><td>${accountPasswordState(a)==="changed"?`<span class="tag prv">변경완료</span>`:`<span class="tag pub">초기 PW</span>`}</td><td>${accountVehiclePlates(a).length?accountVehiclePlates(a).map(esc).join("<br>"):"-"}</td><td>${canUseSharedVehicles(a)?`<span class="tag pub">이용 가능</span>`:"-"}</td>
