@@ -1,0 +1,182 @@
+/* ============================================================================
+   JHC Design System v2.0 확정판  |  2026-12-22 대표 확정  |  재현하늘창 공통 디자인 기준 (토큰 + 공통 클래스)
+   - 원본: C:\AI Test\JHC Master\design\jhc-design-v2.css  (앱에 복사해 쓰되, 값은 이 파일에서만 고친다)
+   - v5.1(디자인팀, 전자결재 PC 기준) 값을 유지했다. 바뀐 것: slate·selected를 공식 CI #475768로 정정, 연두 글자(.jhc-reference)를 lime-ink로. 나머지는 「v2.0 추가」.
+   - 사용: <link rel="stylesheet" href="jhc-design-v2.css"> 를 앱 CSS보다 먼저 불러온다.
+     루트에 .jhc-theme 클래스는 없어도 된다(있어도 동작). 앱이 쓰던 변수 이름은 앱 쪽에서 별칭(alias)으로 연결한다.
+   - 문서 편집 본문·인쇄 서식·로고·제품 도면에는 .jhc-* 를 연결하지 않는다.
+   ============================================================================ */
+:root, .jhc-theme {
+  /* ---- 브랜드 (공식 CI 3색, 2026-12-22 대표 제공) ---- */
+  --jhc-slate: #475768;     /* v5.1 #475668 → 공식 CI 값으로 정정 */
+  --jhc-cyan: #00B4D0;      /* 장식 전용. 글자색·흰 글자 배경 금지 (흰 바탕 대비 2.49:1) */
+  --jhc-lime: #8DC21F;      /* 장식 전용(밑줄·점·막대). 글자색 금지 (흰 바탕 대비 2.13:1) */
+
+  /* ---- 색상 · v5.1 그대로 ---- */
+  --jhc-ink: #191F28;       /* 제목·입력값 */
+  --jhc-body: #333D4B;      /* 본문·메뉴 */
+  --jhc-muted: #4E5968;     /* 설명·날짜·placeholder */
+  --jhc-canvas: #F2F4F6;    /* 작업 배경 */
+  --jhc-surface: #FFFFFF;   /* 카드·입력창 */
+  --jhc-line: #E5E8EB;      /* 목록 구분선 (장식용, 3:1 요구 없음) */
+  --jhc-border: #808B99;    /* 입력·선택 테두리 (흰 바탕 3.46:1) */
+  --jhc-blue: #00B4D0;      /* 장식 강조선 */
+  --jhc-action: #007588;    /* 주요 버튼·링크 (흰 글자 5.38:1) */
+  --jhc-hover: #005D6C;     /* 버튼 호버 */
+  --jhc-tint: #E8F3FF;      /* 선택 배경 */
+  --jhc-selected: #475768;  /* 선택 글자 (= 공식 slate) */
+  --jhc-info: #1B64DA;      /* 진행·고정 */
+  --jhc-positive: #8DC21F;  /* 오늘 참조 (v5.1 이름 유지 — 장식에만 사용) */
+  --jhc-danger: #C3293B;    /* 중요·알림·오류 */
+  --jhc-focus: #191F28;     /* 키보드 초점 */
+
+  /* ---- 색상 · v2.0 추가 ---- */
+  --jhc-lime-ink: #4A7300;          /* 연두 계열 「글자」가 꼭 필요할 때 (흰 바탕 5.61:1) */
+  --jhc-success: #1F7A3A;           /* 완료·승인·정상 (흰 바탕 5.38:1) */
+  --jhc-success-soft: #E5F4E9;
+  --jhc-warning: #9A4A00;           /* 대기·주의·마감 임박 (흰 바탕 6.26:1) */
+  --jhc-warning-soft: #FDF0E3;
+  --jhc-danger-soft: #FDECEE;
+  --jhc-info-soft: #E8F3FF;         /* = tint */
+  --jhc-neutral: #333D4B;           /* 임시·취소·기타 상태 글자 */
+  --jhc-neutral-soft: #ECEEF1;      /* 중립 칩·비활성 채움 */
+  --jhc-row-hover: #F9FAFB;
+  --jhc-overlay: rgba(25, 31, 40, .48);
+  --jhc-confidential: #be1e2d;      /* 「대외비」 표시 전용 (보안표기 표준 v1) */
+
+  /* ---- 서체 ---- */
+  --jhc-font: "Pretendard JHC", "Pretendard", "Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --jhc-font-num: var(--jhc-font);  /* 숫자는 font-variant-numeric: tabular-nums 로 맞춘다 */
+
+  /* ---- 글자 · v5.1 그대로 (PC 최소값) ---- */
+  --jhc-type-count: 700 2.375rem/1.2105 var(--jhc-font);
+  --jhc-type-title: 700 1.75rem/1.4286 var(--jhc-font);
+  --jhc-type-section: 700 1.3125rem/1.4286 var(--jhc-font);
+  --jhc-type-name: 700 1rem/1.5000 var(--jhc-font);
+  --jhc-type-input: 400 1rem/1.5000 var(--jhc-font);
+  --jhc-type-menu: 400 0.9375rem/1.4667 var(--jhc-font);
+  --jhc-type-button: 700 0.9375rem/1.4667 var(--jhc-font);
+  --jhc-type-label: 700 0.875rem/1.4286 var(--jhc-font);
+  --jhc-type-note: 400 0.875rem/1.5714 var(--jhc-font);
+  --jhc-type-meta: 400 0.8125rem/1.5385 var(--jhc-font);
+  --jhc-type-badge: 700 0.75rem/1.5000 var(--jhc-font);
+
+  /* ---- 글자 · v2.0 추가 ---- */
+  --jhc-type-money: 700 1.5rem/1.25 var(--jhc-font);       /* 금액·수량 24px (고객 화면 최소) */
+  --jhc-type-hero: 700 2rem/1.25 var(--jhc-font);          /* 로그인·빈 화면 큰 제목 32px */
+
+  /* ---- 간격 (4px 단위) ---- */
+  --jhc-s-1: 4px;  --jhc-s-2: 8px;  --jhc-s-3: 12px; --jhc-s-4: 16px; --jhc-s-5: 20px;
+  --jhc-s-6: 24px; --jhc-s-8: 32px; --jhc-s-10: 40px; --jhc-s-12: 48px;
+
+  /* ---- 모양 ---- */
+  --jhc-radius-sm: 8px;      /* 칩 안쪽·작은 버튼·표 안 입력 */
+  --jhc-radius-control: 12px;/* 버튼·입력창·선택 상자 (v5.1) */
+  --jhc-radius-md: 16px;     /* 선택 카드·안내 띠·시트 안쪽 */
+  --jhc-radius-card: 20px;   /* 카드·패널 (v5.1) */
+  --jhc-radius-sheet: 24px;  /* 아래에서 올라오는 시트 윗모서리 */
+  --jhc-radius-pill: 999px;
+
+  /* ---- 깊이 ---- */
+  --jhc-shadow-card: 0 4px 18px #191F2805;        /* v5.1 */
+  --jhc-shadow-pop: 0 8px 28px #191F2814;         /* v2.0: 드롭다운·팝오버 */
+  --jhc-shadow-sheet: 0 -8px 32px #191F2824;      /* v2.0: 아래 시트·모달 */
+
+  /* ---- 움직임 ---- */
+  --jhc-ease: cubic-bezier(.2, 0, 0, 1);
+  --jhc-dur-fast: 120ms;   /* 호버·눌림 */
+  --jhc-dur: 200ms;        /* 펼침·토글 */
+  --jhc-dur-slow: 280ms;   /* 시트·화면 전환 */
+
+  /* ---- 화면 크기별 기준 (최소값) · 기본 = PC·태블릿 ---- */
+  --jhc-fs-body: 16px;       /* 본문·입력값 */
+  --jhc-fs-sub: 14px;
+  --jhc-fs-cap: 13px;        /* 이보다 작은 글자 금지 (배지 12px만 예외) */
+  --jhc-tap: 44px;           /* 누르는 칸 최소 높이 */
+  --jhc-btn: 44px;           /* 주요 버튼 최소 높이 */
+  --jhc-page-pad: 24px;
+  --jhc-gap: 24px;
+}
+/* 휴대폰 (폭 600px 미만) */
+@media (max-width: 599.98px) {
+  :root, .jhc-theme { --jhc-tap: 48px; --jhc-btn: 52px; --jhc-page-pad: 16px; --jhc-gap: 16px; }
+}
+/* 고객·고령 사용자 모드 — 앱 최상단 요소에 class="jhc-senior" (또는 앱의 .senior 와 연결) */
+.jhc-senior, .jhc-senior.jhc-theme {
+  --jhc-fs-body: 19px; --jhc-fs-sub: 17px; --jhc-fs-cap: 15px;
+  --jhc-tap: 56px; --jhc-btn: 58px;
+}
+.jhc-senior.jhc-bigger { --jhc-fs-body: 22px; --jhc-fs-sub: 19px; --jhc-fs-cap: 17px; --jhc-btn: 62px; }
+
+/* ===== v5.1 공통 클래스 (전자결재 PC) — 그대로 ===== */
+.jhc-theme .jhc-count { font: var(--jhc-type-count); color: var(--jhc-ink); }
+.jhc-theme .jhc-title { font: var(--jhc-type-title); color: var(--jhc-ink); }
+.jhc-theme .jhc-section { font: var(--jhc-type-section); color: var(--jhc-ink); }
+.jhc-theme .jhc-name { font: var(--jhc-type-name); color: var(--jhc-ink); }
+.jhc-theme .jhc-input { font: var(--jhc-type-input); color: var(--jhc-ink); }
+.jhc-theme .jhc-menu { font: var(--jhc-type-menu); color: var(--jhc-body); }
+.jhc-theme .jhc-button { font: var(--jhc-type-button); color: var(--jhc-ink); }
+.jhc-theme .jhc-label { font: var(--jhc-type-label); color: var(--jhc-ink); }
+.jhc-theme .jhc-note { font: var(--jhc-type-note); color: var(--jhc-muted); }
+.jhc-theme .jhc-meta { font: var(--jhc-type-meta); color: var(--jhc-muted); }
+.jhc-theme .jhc-badge { font: var(--jhc-type-badge); color: var(--jhc-ink); }
+.jhc-theme .jhc-canvas { color: var(--jhc-ink); background: var(--jhc-canvas); }
+.jhc-theme .jhc-panel { color: var(--jhc-ink); background: var(--jhc-surface); }
+.jhc-theme .jhc-primary { color: var(--jhc-surface); background: var(--jhc-action); }
+.jhc-theme .jhc-primary:hover { color: var(--jhc-surface); background: var(--jhc-hover); }
+.jhc-theme .jhc-secondary { color: var(--jhc-selected); background: var(--jhc-tint); }
+.jhc-theme .jhc-neutral { color: var(--jhc-ink); background: var(--jhc-canvas); }
+.jhc-theme .jhc-current { color: var(--jhc-selected); background: var(--jhc-tint); }
+.jhc-theme .jhc-choice { color: var(--jhc-ink); background: var(--jhc-surface); }
+.jhc-theme .jhc-progress { color: var(--jhc-info); }
+.jhc-theme .jhc-reference { color: var(--jhc-lime-ink); }   /* v2.0: v5.1은 lime 글자(대비 2.13)였음 → 진한 연두로 교체 */
+.jhc-theme .jhc-important { color: var(--jhc-danger); }
+.jhc-theme .jhc-alert { color: var(--jhc-surface); background: var(--jhc-danger); }
+.jhc-theme .jhc-link { color: var(--jhc-selected); }
+.jhc-theme .jhc-input { background-color: var(--jhc-surface); border-color: var(--jhc-border); }
+.jhc-theme .jhc-input::placeholder { color: var(--jhc-muted); opacity: 1; }
+.jhc-theme .jhc-row { border-color: var(--jhc-line); }
+.jhc-theme .jhc-current, .jhc-theme .jhc-choice { font-weight: 700; }
+.jhc-theme .jhc-choice { border-color: var(--jhc-selected); }
+.jhc-theme .jhc-accent { border-color: var(--jhc-blue); }
+.jhc-theme .jhc-button:disabled { background: var(--jhc-canvas); color: var(--jhc-muted); }
+.jhc-theme :is(.jhc-button,.jhc-input,.jhc-menu,.jhc-link):focus-visible { outline: 2px solid var(--jhc-focus); outline-offset: 2px; }
+.jhc-theme .jhc-panel { border-radius: var(--jhc-radius-card); border: 1px solid var(--jhc-line); box-shadow: var(--jhc-shadow-card); }
+.jhc-theme .jhc-button, .jhc-theme .jhc-input, .jhc-theme .jhc-menu { border-radius: var(--jhc-radius-control); }
+.jhc-theme .jhc-title { letter-spacing: -.035em; }
+.jhc-theme .jhc-row:hover { background-color: var(--jhc-row-hover); }
+.jhc-theme .jhc-primary:active:not(:disabled) { background: var(--jhc-slate); }
+.jhc-theme .jhc-current { box-shadow: inset 4px 0 var(--jhc-cyan); }
+.jhc-theme .jhc-reference-mark { border-bottom: 3px solid var(--jhc-lime); }
+.jhc-theme .jhc-primary:disabled { color: var(--jhc-muted); background: var(--jhc-canvas); }
+.jhc-theme .jhc-logo { width: 156px; max-width: 100%; height: auto; display: block; }
+
+/* ===== v2.0 추가 공통 클래스 ===== */
+/* 상태 칩 — 색만으로 구분하지 않고 반드시 글자(예: 승인 대기)를 함께 쓴다 */
+.jhc-status { display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: var(--jhc-radius-sm); font: var(--jhc-type-badge); white-space: nowrap; }
+.jhc-status--info    { color: var(--jhc-info);    background: var(--jhc-info-soft); }
+.jhc-status--success { color: var(--jhc-success); background: var(--jhc-success-soft); }
+.jhc-status--warning { color: var(--jhc-warning); background: var(--jhc-warning-soft); }
+.jhc-status--danger  { color: var(--jhc-danger);  background: var(--jhc-danger-soft); }
+.jhc-status--neutral { color: var(--jhc-neutral); background: var(--jhc-neutral-soft); }
+/* 안내 띠 */
+.jhc-banner { display: flex; gap: var(--jhc-s-3); align-items: flex-start; padding: var(--jhc-s-4); border-radius: var(--jhc-radius-md); font-size: var(--jhc-fs-sub); line-height: 1.45; }
+.jhc-banner--info    { color: #00505E; background: var(--jhc-info-soft); }
+.jhc-banner--success { color: #14562A; background: var(--jhc-success-soft); }
+.jhc-banner--warning { color: #7A3700; background: var(--jhc-warning-soft); }
+.jhc-banner--danger  { color: #8F1D2C; background: var(--jhc-danger-soft); }
+/* 입력 오류 */
+.jhc-field--error .jhc-input, .jhc-input[aria-invalid="true"] { border-color: var(--jhc-danger); box-shadow: 0 0 0 1px var(--jhc-danger); }
+.jhc-field-msg { font: var(--jhc-type-meta); color: var(--jhc-muted); margin-top: var(--jhc-s-1); }
+.jhc-field--error .jhc-field-msg { color: var(--jhc-danger); }
+/* 숫자 */
+.jhc-num { font-variant-numeric: tabular-nums; }
+/* 불러오는 중 자리 표시 */
+.jhc-skeleton { background: linear-gradient(90deg, var(--jhc-neutral-soft) 25%, #F5F6F8 50%, var(--jhc-neutral-soft) 75%); background-size: 200% 100%; animation: jhc-shimmer 1.4s linear infinite; border-radius: var(--jhc-radius-sm); }
+@keyframes jhc-shimmer { to { background-position: -200% 0; } }
+/* 화면 읽기 프로그램 전용 글자 */
+.jhc-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* 움직임 줄이기 설정을 존중 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

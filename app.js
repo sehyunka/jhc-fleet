@@ -461,7 +461,7 @@ function startDriveReminderMonitor(){clearInterval(reminderTimer);reminderTimer=
             <div class="reminder-actions" style="display:flex;flex-direction:column;gap:8px">
                   <button type="button" class="btn grn drive-start-btn" onclick="closeModal();nav('drive')">① 시작 버튼 입력</button>
                         <button type="button" class="btn sec" onclick="closeModal()">② 잠시 후 입력 (${nextHour})</button>
-                              <button type="button" class="btn" style="background:#8a97a3" onclick="reportTodayHoliday()">③ 금일 휴일 (오늘 운행하지 않음)</button>
+                              <button type="button" class="btn" style="background:var(--jhc-muted)" onclick="reportTodayHoliday()">③ 금일 휴일 (오늘 운행하지 않음)</button>
                                   </div></section>`);
   }
   async function reportTodayHoliday(){
@@ -1689,7 +1689,7 @@ async function viewBook(){
   <div class="tbl-wrap"><table><thead><tr><th>차량번호</th><th>차종</th><th>부서</th><th>운행건수</th><th>총 주행거리(km)</th><th>업무용(km)</th><th>비율</th><th>휴무일운행</th><th></th></tr></thead><tbody>
   ${sums.map(x=>`<tr><td><b>${esc(x.v.plate)}</b></td><td>${esc(x.v.model)}</td><td>${esc(x.v.dept)}</td><td>${x.cnt}</td><td>${fmt(x.dist)}</td><td>${fmt(x.dist)}</td><td>100%</td><td>${x.off?`<span class="tag off">${x.off}건</span>`:"-"}</td>
   <td><button class="btn sm sec" onclick="$('#bV').value='${esc(x.v.plate)}';viewBook()">기록부 보기</button></td></tr>`).join("")||"<tr><td colspan=9>해당 기간 기록 없음</td></tr>"}
-  ${sums.length?`<tr style="font-weight:800;background:#f8fafc"><td colspan=3>합계 (${sums.length}대)</td><td>${tCnt}</td><td>${fmt(tDist)}</td><td>${fmt(tDist)}</td><td>100%</td><td colspan=2></td></tr>`:""}
+  ${sums.length?`<tr style="font-weight:800;background:var(--jhc-row-hover)"><td colspan=3>합계 (${sums.length}대)</td><td>${tCnt}</td><td>${fmt(tDist)}</td><td>${fmt(tDist)}</td><td>100%</td><td colspan=2></td></tr>`:""}
   </tbody></table></div></div>`;
 }
 function bookTable(v,rows,from,to){
@@ -1701,7 +1701,7 @@ function bookTable(v,rows,from,to){
   </tbody></table></div>
   <div class="tbl-wrap"><table><thead><tr><th>사용일자</th><th>부서</th><th>성명</th><th>주행 전<br>계기판거리(km)</th><th>주행 후<br>계기판거리(km)</th><th>주행거리<br>(km)</th><th>업무용<br>사용거리(km)</th><th>비고</th></tr></thead><tbody>
   ${rows.map(t=>`<tr class="${t.offday?"off":""}"><td>${esc(t.date)}</td><td>${esc(t.dept)}</td><td>${esc(t.user)}</td><td>${fmt(t.startKm)}</td><td>${fmt(t.endKm)}</td><td>${fmt(t.dist)}</td><td>${fmt(t.dist)}</td><td>${esc(t.purpose||"")}${t.offday?" <span class='tag off'>휴무일</span>":""}</td></tr>`).join("")||"<tr><td colspan=8>해당 기간 완료된 운행기록 없음</td></tr>"}
-  <tr style="font-weight:800;background:#f8fafc"><td colspan=5>과세기간 합계</td><td>${fmt(total)}</td><td>${fmt(total)}</td><td>업무사용비율 100%</td></tr>
+  <tr style="font-weight:800;background:var(--jhc-row-hover)"><td colspan=5>과세기간 합계</td><td>${fmt(total)}</td><td>${fmt(total)}</td><td>업무사용비율 100%</td></tr>
   </tbody></table></div></div>`;
 }
 async function dlBook(){

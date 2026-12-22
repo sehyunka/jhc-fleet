@@ -1,5 +1,5 @@
-const CACHE = 'jhc-fleet-command-v34-sdk12'; // 2026-12-14 보안 조치 S-06: 화면 스크립트 app.js 분리
-const ASSETS = ['./', './index.html', './app.js', './book-format.js', './manifest.json', './firebase-config.js', './icon-192.png', './icon-512.png', './logo-h.png', './fleet-login-bg.webp'];
+const CACHE = 'jhc-fleet-command-v35-design-v2'; // 2026-12-22 공통 디자인 v2.0 // 2026-12-14 보안 조치 S-06: 화면 스크립트 app.js 분리
+const ASSETS = ['./', './index.html', './jhc-design-v2.css', './app.js', './book-format.js', './manifest.json', './firebase-config.js', './icon-192.png', './icon-512.png', './logo-h.png', './fleet-login-bg.webp'];
 
 self.addEventListener('install', e => {
     e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
